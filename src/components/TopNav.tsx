@@ -30,7 +30,7 @@ export const TopNav: React.FC<TopNavProps> = ({
     ? 'Painel Admin'
     : user && user.emailVerified
       ? 'Minha Conta'
-      : 'Entrar / Registrar';
+      : 'Entrar';
 
   return (
     <header className="sticky top-0 z-30 bg-[#FAF9F7]/95 backdrop-blur-sm border-b border-[#E6E2DC]">
@@ -55,7 +55,7 @@ export const TopNav: React.FC<TopNavProps> = ({
             onClick={() => handleNavClick('agendar')}
             className="hover:text-[#171412] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 py-2"
           >
-            Agendar
+            Horários e Valor
           </button>
           <button
             type="button"
@@ -103,7 +103,7 @@ export const TopNav: React.FC<TopNavProps> = ({
             }}
             className="px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-white bg-[#991B1B] hover:bg-[#7F1D1D] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#991B1B]"
           >
-            {mode === 'account' ? 'Voltar ao Site' : 'Reservar Horário'}
+            {mode === 'account' ? 'Voltar ao Site' : 'Ver Horários'}
           </button>
         </div>
       </div>
