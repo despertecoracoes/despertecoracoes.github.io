@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  Calculator,
   Calendar,
   Check,
   Clock,
@@ -65,6 +66,7 @@ import {
 } from '../lib/api';
 import { buildPixPayload, generatePixQrDataUrl } from '../lib/pix';
 import { isAdminUser, signOutUser } from '../lib/firebase';
+import { AdminPricingCalculator } from './AdminPricingCalculator';
 
 type WorkspaceTab =
   | 'templates'
@@ -72,7 +74,8 @@ type WorkspaceTab =
   | 'schedule'
   | 'instagram'
   | 'settings'
-  | 'promo';
+  | 'promo'
+  | 'finance';
 
 function getTodayStr(): string {
   return getRecifeDateString(0);
@@ -132,7 +135,7 @@ export const AttendanceCenter: React.FC<AttendanceCenterProps> = ({
   const [ctxNeighborhood, setCtxNeighborhood] = useState('Bairro São José, Recife');
   const [ctxAddress, setCtxAddress] = useState('Travessa do Gusmão, 91');
   const [ctxHonoree, setCtxHonoree] = useState('Dona Helena');
-  const [ctxPrice, setCtxPrice] = useState('R$ 270,00');
+  const [ctxPrice, setCtxPrice] = useState('R$ 320,00');
 
   const [selectedCategory, setSelectedCategory] = useState<string>('Todas');
   const [templateSearch, setTemplateSearch] = useState('');
@@ -751,6 +754,22 @@ export const AttendanceCenter: React.FC<AttendanceCenterProps> = ({
                 Divulgação Stories
               </span>
               <span className="font-mono text-[11px] opacity-85">4 stories</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('finance')}
+              className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                activeTab === 'finance'
+                  ? 'bg-[#991B1B] text-white'
+                  : 'text-[#575049] hover:text-[#171412] hover:bg-[#FAF9F7]'
+              }`}
+            >
+              <span className="flex items-center gap-2">
+                <Calculator className="w-4 h-4" />
+                Custos & Impostos
+              </span>
+              <span className="font-mono text-[11px] opacity-85">Admin</span>
             </button>
           </nav>
 
@@ -1973,6 +1992,8 @@ export const AttendanceCenter: React.FC<AttendanceCenterProps> = ({
               </div>
             </div>
           )}
+
+          {activeTab === 'finance' && <AdminPricingCalculator />}
         </section>
       </div>
 

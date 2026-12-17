@@ -159,44 +159,44 @@ export interface NeighborhoodZone {
   basePrice: number;
 }
 
-export const MINIMUM_BASE_PRICE = 250;
+export const MINIMUM_BASE_PRICE = 290;
 export const RESERVATION_DEPOSIT_BRL = 50;
 
 export const NEIGHBORHOOD_ZONES: NeighborhoodZone[] = [
   {
     id: 'ipsep',
     label: 'Ipsep',
-    basePrice: 250,
+    basePrice: 290,
   },
   {
     id: 'ibura-baixo',
     label: 'Ibura de Baixo / Imbiribeira / Areias / Jordão Baixo',
-    basePrice: 260,
+    basePrice: 310,
   },
   {
     id: 'recife-centro-sul',
     label: 'São José / Boa Viagem / Afogados / Boa Vista / Pina',
-    basePrice: 270,
+    basePrice: 320,
   },
   {
     id: 'recife-norte-oeste-proximo',
     label: 'Madalena / Torre / Graças / Espinheiro / Tejipió / Coqueiral',
-    basePrice: 280,
+    basePrice: 330,
   },
   {
     id: 'ur11-cohab-piedade',
     label: 'UR-11 / Cohab / Ibura de Cima / Piedade / Casa Amarela',
-    basePrice: 290,
+    basePrice: 330,
   },
   {
     id: 'varzea-candeias-olinda',
     label: 'Várzea / Caxangá / Candeias / Barra de Jangada',
-    basePrice: 310,
+    basePrice: 350,
   },
   {
     id: 'olinda-rmr',
     label: 'Olinda / Camaragibe / Paulista / Região Metropolitana',
-    basePrice: 350,
+    basePrice: 380,
   },
 ];
 
@@ -221,7 +221,7 @@ export const GIFT_OPTIONS: {
   {
     value: 'ambos',
     label: 'Levar os dois (Champanhe + Chocolate)',
-    price: 30,
+    price: 40,
     description: 'O primeiro mimo já é incluso; adicional referente apenas ao segundo item.',
   },
   {

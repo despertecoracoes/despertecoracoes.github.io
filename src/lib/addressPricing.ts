@@ -28,7 +28,7 @@ const ORIGIN_COORDS = {
   lon: -34.9176263,
 };
 
-const BASE_IPSEP = 250;
+const BASE_IPSEP = 290;
 
 export const SUGGESTED_NEIGHBORHOODS = [
   'Ipsep',
@@ -83,7 +83,7 @@ interface CalibratedZone {
 
 // Tabela interna calibrada para manter coerência com os valores praticados na região
 const CALIBRATED_ZONES: CalibratedZone[] = [
-  { keywords: ['ipsep'], price: 250, approxKm: 1.5 },
+  { keywords: ['ipsep'], price: 290, approxKm: 1.5 },
   {
     keywords: [
       'ibura de baixo',
@@ -95,7 +95,7 @@ const CALIBRATED_ZONES: CalibratedZone[] = [
       'caçote',
       'cacote',
     ],
-    price: 260,
+    price: 310,
     approxKm: 4.8,
   },
   {
@@ -116,7 +116,7 @@ const CALIBRATED_ZONES: CalibratedZone[] = [
       'bongui',
       'bongi',
     ],
-    price: 270,
+    price: 320,
     approxKm: 7.8,
   },
   {
@@ -137,7 +137,7 @@ const CALIBRATED_ZONES: CalibratedZone[] = [
       'barro',
       'zumbi',
     ],
-    price: 280,
+    price: 330,
     approxKm: 9.2,
   },
   {
@@ -170,12 +170,12 @@ const CALIBRATED_ZONES: CalibratedZone[] = [
       'apipucos',
       'caxanga',
     ],
-    price: 290,
+    price: 330,
     approxKm: 10.5,
   },
   {
     keywords: ['barra de jangada', 'prazeres', 'cajueiro seco', 'dois unidos', 'linha do tiro'],
-    price: 300,
+    price: 340,
     approxKm: 12.4,
   },
   {
@@ -189,12 +189,12 @@ const CALIBRATED_ZONES: CalibratedZone[] = [
       'dois irmaos',
       'passarinho',
     ],
-    price: 310,
+    price: 350,
     approxKm: 13.8,
   },
   {
     keywords: ['camaragibe', 'aldeia', 'timbi'],
-    price: 340,
+    price: 370,
     approxKm: 18.2,
   },
   {
@@ -213,32 +213,32 @@ const CALIBRATED_ZONES: CalibratedZone[] = [
       'carmo',
       'varadouro',
     ],
-    price: 350,
+    price: 380,
     approxKm: 20.0,
   },
   {
     keywords: ['sao lourenco da mata'],
-    price: 360,
+    price: 390,
     approxKm: 22.5,
   },
   {
     keywords: ['paulista', 'janga', 'pau amarelo', 'maranguape', 'maria farinha'],
-    price: 370,
+    price: 400,
     approxKm: 25.0,
   },
   {
     keywords: ['cabo de santo agostinho', 'pontezinha', 'ponte dos carvalhos'],
-    price: 380,
+    price: 410,
     approxKm: 27.0,
   },
   {
     keywords: ['abreu e lima'],
-    price: 390,
+    price: 420,
     approxKm: 30.0,
   },
   {
     keywords: ['igarassu', 'moreno', 'itapissuma'],
-    price: 410,
+    price: 440,
     approxKm: 34.0,
   },
 ];
@@ -253,15 +253,14 @@ function normalizeText(value: string): string {
 
 export function priceFromDistanceKm(km: number): number {
   if (km <= 2.3) return BASE_IPSEP;
-  if (km <= 5.8) return 260;
-  if (km <= 8.5) return 270;
-  if (km <= 10.2) return 280;
-  if (km <= 12.0) return 290;
-  if (km <= 14.5) return 310;
-  if (km <= 17.0) return 330;
-  if (km <= 21.5) return 350;
+  if (km <= 5.8) return 310;
+  if (km <= 8.5) return 320;
+  if (km <= 12.0) return 330;
+  if (km <= 14.5) return 350;
+  if (km <= 17.5) return 360;
+  if (km <= 21.5) return 380;
   const extra = Math.round(((km - 21.5) * 4.5) / 10) * 10;
-  return Math.min(950, 350 + Math.max(10, extra));
+  return Math.min(950, 380 + Math.max(10, extra));
 }
 
 const CORE_CITIES = ['recife', 'olinda', 'jaboatao', 'jaboatao dos guararapes'];
@@ -753,7 +752,7 @@ export async function calculateAddressPrice(input: {
 
   // Fallback seguro para endereços desconhecidos dentro de Recife / fora das cidades principais
   return {
-    basePrice: 280 + terrainAdjustment,
+    basePrice: 320 + terrainAdjustment,
     distanceKm: null,
     estimatedMinutes: null,
     resolvedNeighborhood: neighborhood || city,

@@ -722,7 +722,7 @@ export const BookingSite: React.FC<BookingSiteProps> = ({
                 Os Dois Mimos
               </p>
               <p className="text-[11px] sm:text-xs font-mono font-semibold text-[#991B1B]">
-                + {formatBRL(30)}
+                + {formatBRL(40)}
               </p>
             </div>
           </button>
